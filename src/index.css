@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #000000;
+  --color-coal: #0a0a0a;
+  --color-panel: #111111;
+  --color-edge: #262626;
+  --color-ash: #a1a1a1;
+  --color-mute: #737373;
+  --color-teal: #2fa7c9;
+  --color-teal-2: #1a6f8c;
+  --color-cost: #fb2c36;
+  --color-ok: #16a779;
+  --color-amber: #f99c00;
+  --color-blue: #476cff;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --ease-out-expo: cubic-bezier(.22,1,.36,1);
+}
+
+html { background: #000; color-scheme: dark; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; color: #fff; background: #000; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-teal); color: #000; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* their grainy teal glow */
+.glow { position: absolute; inset: -10%; pointer-events: none;
+  background: radial-gradient(38% 46% at 78% 22%, rgba(47,167,201,.75), transparent 70%), radial-gradient(30% 38% at 12% 70%, rgba(26,111,140,.7), transparent 72%);
+  filter: blur(30px); animation: drift 18s ease-in-out infinite alternate; }
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .32; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes drift { to { transform: translate(-4%, 3%) scale(1.08); } }
+.rise { animation: rise 1s var(--ease-out-expo) both; }
+@keyframes rise { from { opacity: 0; filter: blur(8px); transform: translateY(18px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.marquee:hover .track { animation-play-state: paused; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; height: 22px; background: transparent; width: 100%; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--color-teal) var(--p, 50%), #2a2a2a var(--p, 50%)); }
+input[type=range]::-moz-range-track { height: 3px; background: #2a2a2a; }
+input[type=range]::-moz-range-progress { height: 3px; background: var(--color-teal); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px; background: #fff; border: 0; border-radius: 0; box-shadow: 0 0 0 4px rgba(47,167,201,.25); }
+input[type=range]::-moz-range-thumb { width: 16px; height: 16px; background: #fff; border: 0; border-radius: 0; }
+input[type=range]:focus-visible { outline: 1px solid var(--color-teal); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .glow, .track, [data-anim] { animation: none !important; }
+}
